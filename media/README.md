@@ -24,13 +24,14 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
-# Ethereum Virtual File System (EVMFS) documentation
+# Ethereum Virtual File System (EVMFS) documentation media directory
 
-- [Undeletability](
-    Undeletability.md)
+- [Scalable vector logo](
+    evmfs.svg)
 
-- [Architecture](
-    Architecture.md)
+- [Raster export](
+    evmfs.png)
 
-- [Reference implementations](
-    Implementations.md)
+This documentation is released under the terms
+of the GNU Affero General Public License
+version 3.
