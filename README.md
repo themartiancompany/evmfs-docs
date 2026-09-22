@@ -25,7 +25,7 @@
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
 
-# Ethereum Virtual File System (EVMFS) documentation
+# Ethereum Virtual Machine File System (EVMFS) documentation
 
 <div
    align="center">
