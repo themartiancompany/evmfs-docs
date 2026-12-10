@@ -34,3 +34,6 @@
 
 - [Reference implementations](
     Implementations.md)
+
+- [Standardization](
+    Standardization.md)
