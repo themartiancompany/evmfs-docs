@@ -24,12 +24,9 @@ title: "Ethereum Virtual Machine File System architecture"
 lang: en
 header-includes:
   - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
-  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
-  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
-  - '<meta property="og:description" content="The 'process-browserify' module documentation." />'
+  - '<meta property="og:description" content="The EVMFS protocol architecture documentation page." />'
   - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />'
 ---
-
 
 # Ethereum Virtual Machine File System architecture
 
