@@ -95,6 +95,8 @@ build-doc:
 	    "$${PWD}/$${_file}"; \
 	  pandoc \
 	    --verbose \
+	    -V \
+	      title:"" \
 	    -s \
 	      "$${PWD}/$${_file}" \
 	     -o \
@@ -153,7 +155,8 @@ build-gh-pages:
 	  "$${PWD}/"*.md; \
 	git \
 	  add \
-	    *".html"; \
+	    *".html" \
+	    "media"; \
 	git \
  	  commit \
 	    -a \
