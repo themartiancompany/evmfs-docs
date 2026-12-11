@@ -32,7 +32,7 @@ header-includes:
   - '<meta property="og:title" content="Ethereum Virtual Machine File System standardization" />'
   - '<meta property="og:description" content="EVMFS documentation page about its status as an Internet standard.." />'
   - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Standardization.html" />'
-  ```
+  - '<meta property="og:image" content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png" />'
 ---
 
 # Standardization
