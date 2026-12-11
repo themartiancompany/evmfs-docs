@@ -27,16 +27,13 @@ header-includes:
   ```{=html}
   <meta
     property="og:title"
-    content="Ethereum Virtual Machine File System architecture"
-  />
+    content="Ethereum Virtual Machine File System architecture" />
   <meta
     property="og:description"
-    content="The 'process-browserify' module documentation."
-  />
+    content="The 'process-browserify' module documentation." />
   <meta
     property="og:url"
-    content="https://themartiancompany/github.io/evmfs-docs/Architecture.html"
-  />
+    content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />
   ```
 ---
 
