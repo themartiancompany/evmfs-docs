@@ -32,6 +32,8 @@ header-includes:
   - '<meta property="og:description" content="The EVMFS documentation." />'
   - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs" />'
   - '<meta property="og:image" content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png" />'
+  - '<meta property="og:image:width" content="1200" />'
+  - '<meta property="og:image:height" content="630" />'
 ---
 
 # Ethereum Virtual Machine File System (EVMFS) documentation
