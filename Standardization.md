@@ -24,10 +24,33 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+
+---
+title: "Ethereum Virtual Machine File System standardization"
+lang: en
+header-includes:
+  - |
+  ```{=html}
+  <meta
+    property="og:title"
+    content="Ethereum Virtual Machine File System standardization"
+  />
+  <meta
+    property="og:description"
+    content="EVMFS documentation page about its status as an Internet standard.."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/evmfs-docs/Standardization.html"
+  />
+  ```
+---
+
 # Standardization
 
-The EVMFS has been proposed both as an Ethereum standard
-and as Internet standard.
+The EVMFS has been proposed both as an Ethereum file syste standard
+and it will soon be proposed as an Internet standard
+to the IETF.
 You can follow the development of those processes at the
 following resources:
 

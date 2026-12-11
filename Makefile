@@ -76,6 +76,8 @@ build-doc:
 	#     "build/index.variables.rst"; \
 	# fi
 	cp \
+	  -r \
+	  "media" \
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
 	  "build"; \

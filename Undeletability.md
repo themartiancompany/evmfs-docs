@@ -24,6 +24,29 @@
 [comment]: <> (with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
+---
+title: "Undeletability"
+lang: en
+header-includes:
+  - |
+  ```{=html}
+  <meta
+    property="og:title"
+    content="Undeletability"
+  />
+  <meta
+    property="og:description"
+    content="Definition of blockchain networks' undeletability."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/evmfs-docs/Undeletability.html"
+  />
+  ```
+---
+
+
+
 # Undeletability
 
 Here follows a practical and simple
