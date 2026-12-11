@@ -108,9 +108,9 @@ build-doc:
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
-	rst2html \
-	  "$${PWD}/$${_file}" \
-	  "$${PWD}/$${_file%.rst}.html"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
