@@ -23,18 +23,11 @@
 title: "Ethereum Virtual Machine File System architecture"
 lang: en
 header-includes:
-  - |
-  ```{=html}
-  <meta
-    property="og:title"
-    content="Ethereum Virtual Machine File System architecture" />
-  <meta
-    property="og:description"
-    content="The 'process-browserify' module documentation." />
-  <meta
-    property="og:url"
-    content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />
-  ```
+  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
+  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
+  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
+  - '<meta property="og:description" content="The 'process-browserify' module documentation." />'
+  - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />'
 ---
 
 

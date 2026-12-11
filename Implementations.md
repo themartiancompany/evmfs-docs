@@ -23,20 +23,9 @@
 title: "Ethereum Virtual Machine File System reference implementations"
 lang: en
 header-includes:
-  - |
-  ```{=html}
-  <meta
-    property="og:title"
-    content="Ethereum Virtual Machine File System reference implementations"
-  />
-  <meta
-    property="og:description"
-    content="EVMFS documentation page about its reference implementations."
-  />
-  <meta
-    property="og:url"
-    content="https://themartiancompany/github.io/evmfs-docs/Implementations.html"
-  />
+  - '<meta property="og:title" content="Ethereum Virtual Machine File System reference implementations" />'
+  - '<meta property="og:description" content="EVMFS documentation page about its reference implementations." />'
+  - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Implementations.html" />'
   ```
 ---
 

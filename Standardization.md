@@ -29,20 +29,9 @@
 title: "Ethereum Virtual Machine File System standardization"
 lang: en
 header-includes:
-  - |
-  ```{=html}
-  <meta
-    property="og:title"
-    content="Ethereum Virtual Machine File System standardization"
-  />
-  <meta
-    property="og:description"
-    content="EVMFS documentation page about its status as an Internet standard.."
-  />
-  <meta
-    property="og:url"
-    content="https://themartiancompany/github.io/evmfs-docs/Standardization.html"
-  />
+  - '<meta property="og:title" content="Ethereum Virtual Machine File System standardization" />'
+  - '<meta property="og:description" content="EVMFS documentation page about its status as an Internet standard.." />'
+  - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Standardization.html" />'
   ```
 ---
 
