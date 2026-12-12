@@ -96,14 +96,16 @@ build-doc:
 	    "$${PWD}/$${_file}"; \
 	  pandoc \
 	    --verbose \
-	    -V \
-	      title:"" \
 	    -s \
 	      "$${PWD}/$${_file}" \
 	    -H \
 	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -V \
+	      title:"" \
+	    --variable \
+	      pagetitle="" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
 	done; \
