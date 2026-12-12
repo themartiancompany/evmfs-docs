@@ -19,15 +19,6 @@
 [comment]: <> (License along with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
----
-title: "Ethereum Virtual Machine File System architecture"
-lang: en
-header-includes:
-  - '<meta property="og:title" content="Ethereum Virtual Machine File System architecture" />'
-  - '<meta property="og:description" content="The EVMFS protocol architecture documentation page." />'
-  - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />'
-  - '<meta property="og:image" content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png" />'
----
 
 # Ethereum Virtual Machine File System architecture
 

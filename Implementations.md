@@ -19,16 +19,6 @@
 [comment]: <> (License along with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
----
-title: "Ethereum Virtual Machine File System reference implementations"
-lang: en
-header-includes:
-  - '<meta property="og:title" content="Ethereum Virtual Machine File System reference implementations" />'
-  - '<meta property="og:description" content="EVMFS documentation page about its reference implementations." />'
-  - '<meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Implementations.html" />'
-  - '<meta property="og:image" content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png" />'
-  - '<style>:root { color-scheme: light dark; } body { font-family system-ui sans-serif; max-width: 70ch margin: 2rem auto; padding 0 1rem; } pre, code { background: #8882 padding: .2em .4em; border-radius 4px; }</style>'
----
 
 # Ethereum Virtual Machine File System reference implementations
 
