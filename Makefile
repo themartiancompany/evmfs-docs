@@ -80,6 +80,7 @@ build-doc:
 	  "media" \
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
+	  *".tags" \
 	  "build"; \
 	cd \
 	  build; \
@@ -104,10 +105,14 @@ build-doc:
 	done
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
-	    "Processing $${_file}" \
+	    "Processing $${_file}"
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
+          cat \
+	    "$${PWD}/$${_file}.tags" \
+	    "$${PWD}/$${_file}" > \
+	    "$${PWD}/$${_file}"; \
 	  rst2html \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}.html"; \
