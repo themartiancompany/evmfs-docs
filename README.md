@@ -50,6 +50,9 @@
 - [Standardization](
     Standardization.md)
 
+- [Programs' manuals](
+    https://themartiancompany.github.io/evmfs-man)
+
 - [Authors](
     AUTHORS.rst)
 
