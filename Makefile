@@ -94,6 +94,10 @@ build-doc:
 	    "s/.md)/.html)/g" \
 	    -i \
 	    "$${PWD}/$${_file}"; \
+          cat \
+	    "$${PWD}/$${_file}.tags" \
+	    "$${PWD}/$${_file}" > \
+	    "$${PWD}/$${_file}"; \
 	  pandoc \
 	    --verbose \
 	    -V \
@@ -109,10 +113,6 @@ build-doc:
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
-          cat \
-	    "$${PWD}/$${_file}.tags" \
-	    "$${PWD}/$${_file}" > \
-	    "$${PWD}/$${_file}"; \
 	  rst2html \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}.html"; \
