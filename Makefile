@@ -237,7 +237,8 @@ publish-gh-pages:
 	  push \
 	    "origin" \
 	    "gh-pages" \
-	    --force
+	    --force || \
+	true
 
 uninstall: uninstall-man
 
