@@ -95,15 +95,15 @@ build-doc:
 	    -i \
 	    "$${PWD}/$${_file}"; \
           cat \
-	    "$${PWD}/$${_file}.tags" \
+	    "$${PWD}/$${_file%.md}.tags" \
 	    "$${PWD}/$${_file}" > \
-	    "$${PWD}/$${_file}"; \
+	    "$${PWD}/$${_file%.md}.web.md"; \
 	  pandoc \
 	    --verbose \
 	    -V \
 	      title:"" \
 	    -s \
-	      "$${PWD}/$${_file}" \
+	      "$${PWD}/$${_file%.md}.web.md" \
 	     -o \
 	    "$${PWD}/$${_file%.md}.html"; \
 	done
