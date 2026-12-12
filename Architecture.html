@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Ethereum Virtual Machine File System architecture- Ethereum Virtual Machine File System (EVMFS) documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  ’
+  <meta property="og:title" content="Ethereum Virtual Machine File System architecture - Ethereum Virtual Machine File System (EVMFS) documentation" />
+  ’ ’
+  <meta property="og:description" content="The EVMFS protocol architecture documentation page." />
+  ’ ’
+  <meta property="og:url" content="https://themartiancompany/github.io/evmfs-docs/Architecture.html" />
+  ’ ’
+  <meta property="og:image" content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png" />
+  <p>’</p>
+</head>
+<body>
+<h1 id="ethereum-virtual-machine-file-system-architecture">Ethereum
+Virtual Machine File System architecture</h1>
+<p>The file system itself consists of a set of Solidity smart
+contracts.</p>
+<h3 id="version-1.0">Version 1.0</h3>
+<p>Version 1.0 is composed by the following contracts.</p>
+<ul>
+<li>FileSystem,</li>
+<li>LengthLock,</li>
+<li>CrossChainFileSystem.</li>
+</ul>
+<h3 id="filesystem">FileSystem</h3>
+<p>The main basic contract.</p>
+<p>Each address on the network is assigned a namespace in which files
+are uniquely identified by their SHA-256 hash. Files are split in
+chunks, encoded with an UTF-8 compatible encoding (by default base64)
+and stored onto the blockchain as integer mappings to text strings.
+After having been correctly uploaded, the chunks encoded strings are
+locked to avoid tampering.</p>
+<p align="center">
+<img
+      src="media/evmfs.png"
+      alt="How evmfs-publish writes on FileSystem" /> <i> How
+evmfs-publish writes on FileSystem. </i>
+</p>
+<p>In the picture above, the yellow, blue and red boxes respectively
+represent - a FileSystem contract deployment (<code>0x12d...</code>), -
+an user namespace (<code>0xd354...</code>) and - the checksum of the
+uploaded <code>mars.png</code> file (<code>f1c220...</code>).</p>
+<h3 id="lengthlock">LengthLock</h3>
+<p>By default the FileSystem contract does not force users to specify in
+advance how many encoded chunks make up a given file, so even if all
+chunks composing a file are locked, if new chunks are uploaded at a
+later moment the <code>evmfs-get</code> program will download them as
+well, thus breaking the checksum and making the file unreadable.</p>
+<p>Since the original chunks making up the file are still there there is
+no reason actually the file couldn’t be recovered by checking at each
+chunk if the resulting checksum is correct. Still, being that quite
+excessive, by default <code>evmfs-publish</code> will write the correct
+amount of chunks making up the file on the LengthLock contract.</p>
+<h3 id="crosschainfilesystem">CrossChainFileSystem</h3>
+<p>The CrossChainFileSystem is the index contract which lets users
+publish files on an array of <code>FileSystem</code> instances,
+eventually from many EVM-compatible networks at once. It shares the same
+structure of <code>FileSystem</code> but instead of pointing to the
+file’s chunks encoded strings it points to couples of the form</p>
+<pre><code>(evm_network_chain_id, fs_address)</code></pre>
+<p>By accessing the actual chunks strings at the pointed evmfs instances
+on the corresponding networks files are then recomposed using
+<code>txt2bin</code>.</p>
+</body>
+</html>
