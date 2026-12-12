@@ -80,7 +80,6 @@ build-doc:
 	  "media" \
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
-	  *".tags" \
 	  *".html" \
 	  "build"; \
 	cd \
@@ -95,16 +94,14 @@ build-doc:
 	    "s/.md)/.html)/g" \
 	    -i \
 	    "$${PWD}/$${_file}"; \
-          cat \
-	    "$${PWD}/$${_file%.md}.tags" \
-	    "$${PWD}/$${_file}" > \
-	    "$${PWD}/$${_file%.md}.web.md"; \
 	  pandoc \
 	    --verbose \
 	    -V \
 	      title:"" \
 	    -s \
 	      "$${PWD}/$${_file%.md}.web.md" \
+	    -H \
+	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
 	    -o \
