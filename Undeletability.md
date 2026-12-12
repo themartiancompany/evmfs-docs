@@ -38,6 +38,28 @@ is said
 if it's stored on every blockchain network
 *(b,n)* of *N*.
 
+### See also
+
+- [Architecture](
+    Architecture.md)
+
+- [Implementations](
+    Implementations.md)
+
+- [Standardization](
+    Standardization.md)
+
+- [Undeletability](
+    Undeletability.md)
+
+[Documentation homepage](
+  README.md)
+
+This documentation is released by Pellegrino
+Prevete under the terms of the
+GNU Affero General Public License version 3.
+
+
 ## License
 
 This document is released by Pellegrino Prevete

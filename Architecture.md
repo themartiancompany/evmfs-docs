@@ -92,3 +92,21 @@ to couples of the form
 By accessing the actual chunks strings at the pointed evmfs
 instances on the corresponding networks files are then
 recomposed using `txt2bin`.
+
+### See also
+
+- [Implementations](
+    Implementations.md)
+
+- [Standardization](
+    Standardization.md)
+
+- [Undeletability](
+    Undeletability.md)
+
+[Documentation homepage](
+  README.md)
+
+This documentation is released under the terms
+of the GNU Affero General Public License
+version 3.

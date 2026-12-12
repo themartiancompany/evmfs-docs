@@ -28,3 +28,17 @@ in Javascript as a Node.js module compatible with web browsers
 which is currently under development.
 
 Both implementations are included in the EVMFS main git repository.
+
+### See also
+
+- [Architecture](
+    Architecture.md)
+
+- [Standardization](
+    Standardization.md)
+
+- [Undeletability](
+    Undeletability.md)
+
+[Documentation homepage](
+  README.md)

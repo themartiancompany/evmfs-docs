@@ -38,7 +38,20 @@ following resources:
 - [Internet Engineering Task Force (IETF) Request For Comment (RFC)](
     https://github.com/themartiancompany/evmfs-rfc)
 
-## License
+### See also
 
-This document is released by Pellegrino Prevete
-under the terms of the GNU Affero General Public License version 3.
+- [Architecture](
+    Architecture.md)
+
+- [Implementations](
+    Implementations.md)
+
+- [Undeletability](
+    Undeletability.md)
+
+[Documentation homepage](
+  README.md)
+
+This documentation is released by Pellegrino
+Prevete under the terms of the
+GNU Affero General Public License version 3.
