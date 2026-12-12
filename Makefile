@@ -106,7 +106,7 @@ build-doc:
 	      "$${PWD}/$${_file%.md}.web.md" \
 	     -o \
 	    "$${PWD}/$${_file%.md}.html"; \
-	done
+	done; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
