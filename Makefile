@@ -105,7 +105,7 @@ build-doc:
 	done
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
-	    "Processing $${_file}"
+	    "Processing $${_file}" \
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
