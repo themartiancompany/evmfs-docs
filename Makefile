@@ -99,7 +99,7 @@ build-doc:
 	    -V \
 	      title:"" \
 	    -s \
-	      "$${PWD}/$${_file%.md}.web.md" \
+	      "$${PWD}/$${_file}" \
 	    -H \
 	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
