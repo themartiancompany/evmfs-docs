@@ -81,6 +81,7 @@ build-doc:
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
 	  *".tags" \
+	  *".html" \
 	  "build"; \
 	cd \
 	  build; \
@@ -104,8 +105,10 @@ build-doc:
 	      title:"" \
 	    -s \
 	      "$${PWD}/$${_file%.md}.web.md" \
-	     -o \
-	    "$${PWD}/$${_file%.md}.html"; \
+	    -H \
+	      "dark-mode.html" \
+	    -o \
+	      "$${PWD}/$${_file%.md}.html"; \
 	done; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
