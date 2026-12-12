@@ -81,6 +81,7 @@ build-doc:
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
 	  *".html" \
+	  *".tags" \
 	  "build"; \
 	cd \
 	  build; \
@@ -108,8 +109,6 @@ build-doc:
 	      "dark-mode.html" \
 	    -V \
 	      title:"" \
-	    --variable \
-	      pagetitle="" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
 	done; \
