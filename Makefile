@@ -95,6 +95,10 @@ build-doc:
 	    "s/.md)/.html)/g" \
 	    -i \
 	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
 	  cat \
 	    "$${PWD}/$${_file%.md}.tags" \
 	    "$${PWD}/$${_file}" > \
