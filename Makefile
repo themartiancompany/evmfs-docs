@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 # SPDX-License-Identifier: AGPL-3.0
 
 #    -----------------------------------------------------
@@ -77,14 +75,45 @@ build-doc:
 	# fi
 	cp \
 	  -r \
+	  "COPYING" \
 	  "media" \
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
 	  *".html" \
 	  *".tags" \
 	  "build"; \
+	make \
+	  build-md-pandoc; \
+	make \
+	  build-rst-pandoc
+
+build-md-docutils:
+
 	cd \
-	  build; \
+	  "build"; \
+	for _file in $(DOCS_MD_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  sed \
+	    "s/.md)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.md}.html"; \
+	done
+
+build-md-pandoc:
+
+	cd \
+	  "build"; \
 	for _file in $(DOCS_MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -115,7 +144,12 @@ build-doc:
 	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
-	done; \
+	done
+
+build-rst-docutils:
+
+	cd \
+	  "build"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -125,6 +159,31 @@ build-doc:
 	  rst2html \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}.html"; \
+	done
+
+build-rst-pandoc:
+
+	cd \
+	  "build"; \
+	for _file in $(DOCS_RST_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	    -H \
+	      "$${PWD}/$${_file%.rst}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -o \
+	      "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
@@ -166,11 +225,14 @@ build-gh-pages:
 	  "README.html" \
 	  "index.html"; \
 	rm \
-	  "$${PWD}/"*.md; \
+	  -vf \
+	  "$${PWD}/"*.md \
+	  "$${PWD}/"*.rst; \
 	git \
 	  add \
 	    *".html" \
-	    "media"; \
+	    "media" \
+	    "COPYING"; \
 	git \
  	  commit \
 	    -a \
@@ -178,38 +240,9 @@ build-gh-pages:
 	    -m \
 	    "Build HTML documentation." || \
 	true
-	# for _file in $(MAN_FILES); do \
-	#   cat \
-	#     "$${_file%.rst}" | \
-	#     groff \
-	#       -mandoc \
-	#       -T \
-	#         "html" > \
-	#     "$${_file%.1.rst}.html"; \
-	# done; \
-	# rst2html \
-	#   "$${PWD}/index.rst" \
-	#   "$${PWD}/index.html"; \
-	# rm \
-	#   "$${PWD}/"*.1 \
-	#   "$${PWD}/"*".1.rst" \
-	#   "$${PWD}/"*".rst"; \
-	# git \
-	#   add \
-	#     *".html"; \
-	# git \
- 	#   commit \
-	#     -a \
-	#     -S \
-	#     -m \
-	#     "Build manual pages."
 
 install-doc:
 
-	# $(INSTALL_FILE) \
-	#   $(DOCS_MD_FILES) \
-	#   -t \
-	#   $(DOC_DIR)
 	$(INSTALL_FILE) \
 	  "README.md" \
 	  -t \
@@ -254,4 +287,4 @@ uninstall-man:
 	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
 	done
 
-.PHONY: build-man build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
+.PHONY: build-man build-md-docutils build-md-pandoc build-rst-docutils build-rst-pandoc build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
