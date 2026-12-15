@@ -51,7 +51,7 @@
     Standardization.md)
 
 - [Programs' manuals](
-    https://themartiancompany.github.io/evmfs-man)
+    https://evmfs.man.humaninstrumentalityproject.org)
 
 - [Authors](
     AUTHORS.rst)
