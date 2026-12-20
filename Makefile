@@ -165,6 +165,8 @@ build-md-pandoc:
 	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -H \
+	      "favicon.html" \
 	    -V \
 	      title:"" \
 	    -o \
@@ -207,27 +209,28 @@ build-rst-pandoc:
 	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -H \
+	      "favicon.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
 
-	make \
-	  build-doc
 	ls \
 	  -lsh
-	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
 	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "build" || \
+	true; \
+	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
 	true; \
 	git \
 	  -C \
@@ -244,6 +247,8 @@ build-gh-pages:
 	    "origin" \
 	      "gh-pages" || \
 	true; \
+	make \
+	  build-doc; \
 	cd \
 	  "build"; \
 	cp \
