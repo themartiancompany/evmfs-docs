@@ -97,7 +97,8 @@ build-doc:
 	  *".html" \
 	  *".tags" \
 	  "build"; \
-	for _file in *"tags.html"; do \
+	for _file in "favicon.html" \
+	             *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
