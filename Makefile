@@ -110,9 +110,18 @@ build-doc:
 	    "$(BUILD_DIR)/$${_file}"; \
 	done; \
 	make \
-	  build-md-pandoc; \
+	  build-md-$(HTML_GENERATOR); \
 	make \
-	  build-rst-pandoc
+	  build-rst-$(HTML_GENERATOR); \
+	cp \
+	  "$(BUILD_DIR)/README.html" \
+	  "$(BUILD_DIR)/index.html"; \
+	rm \
+	  -vf \
+	  "$(BUILD_DIR)/favicon.html" \
+	  "$(BUILD_DIR)"*.md \
+	  "$(BUILD_DIR)"*.tags.html \
+	  "$(BUILD_DIR)"*.rst;
 
 build-md-docutils:
 
@@ -219,8 +228,6 @@ build-rst-pandoc:
 
 build-gh-pages:
 
-	ls \
-	  -lsh
 	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
@@ -253,14 +260,6 @@ build-gh-pages:
 	  build-doc; \
 	cd \
 	  "$(BUILD_DIR)"; \
-	cp \
-	  "README.html" \
-	  "index.html"; \
-	rm \
-	  -vf \
-	  "$${PWD}/"*.md \
-	  "$${PWD}/"*.tags.html \
-	  "$${PWD}/"*.rst; \
 	git \
 	  add \
 	    *".html" \
@@ -277,23 +276,10 @@ build-gh-pages:
 install-doc:
 
 	$(INSTALL_FILE) \
-	  "README.md" \
+	  $(MD_FILES) \
+	  $(RST_FILES) \
 	  -t \
-	  $(DOC_DIR)/README.man.md
-
-install-man:
-
-	$(_INSTALL_DIR) \
-	  "$(MAN_DIR)/man1"
-	if [[ ! -e "$(BUILD_DIR)" ]]; then \
-	  make \
-	    build-man; \
-	fi
-	for _file in $(MAN_FILES); do \
-          $(_INSTALL_FILE) \
-	    "$${PWD}/$(BUILD_DIR)/$${_file%.rst}" \
-	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
-	done
+	  $(DOC_DIR)
 
 publish: publish-gh-pages
 
@@ -320,4 +306,19 @@ uninstall-man:
 	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
 	done
 
-.PHONY: build-man build-md-docutils build-md-pandoc build-rst-docutils build-rst-pandoc build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
+_PHONY_TARGETS=\
+  build-gh-pages \
+  build-doc \
+  build-doc-md-docutils \
+  build-doc-md-pandoc \
+  build-doc-rst-docutils \
+  build-doc-rst-pandoc \
+  install \
+  install-doc \
+  install-man \
+  publish \
+  publish-gh-pages \
+  uninstall \
+  uninstall-man
+
+.PHONY: $(_PHONY_TARGETS)
