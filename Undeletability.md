@@ -55,12 +55,9 @@ if it's stored on every blockchain network
 [Documentation homepage](
   README.md)
 
-This documentation is released by Pellegrino
-Prevete under the terms of the
-GNU Affero General Public License version 3.
-
-
 ## License
 
 This document is released by Pellegrino Prevete
-under the terms of the GNU Affero General Public License version 3.
+under the terms of the
+[GNU Affero General Public License version 3](
+  COPYING).

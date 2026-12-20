@@ -42,3 +42,8 @@ Both implementations are included in the EVMFS main git repository.
 
 [Documentation homepage](
   README.md)
+
+This document is released under the terms
+of the
+[GNU Affero General Public License version 3](
+  COPYING).

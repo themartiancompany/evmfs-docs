@@ -30,13 +30,16 @@
 <div
    align="center">
   <a
-     href="https://github.com/themartiancompany/evmfs">
+     href="https://evmfs.humaninstrumentalityproject.org">
     <img
-       src="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png"
+       src="https://evmfs.data.humaninstrumentalityproject.org/evmfs-landscape.png"
        width="500"
     />
   </a>
 </div>
+
+
+### Table of contents
 
 - [Undeletability](
     Undeletability.md)
@@ -53,9 +56,12 @@
 - [Programs' manuals](
     https://evmfs.man.humaninstrumentalityproject.org)
 
-- [Authors](
-    AUTHORS.rst)
+
+### License
 
 This documentation is released under the terms
 of the GNU Affero General Public License
 version 3.
+
+- [Documentation authors](
+    AUTHORS.rst)

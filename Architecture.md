@@ -107,6 +107,7 @@ recomposed using `txt2bin`.
 [Documentation homepage](
   README.md)
 
-This documentation is released under the terms
-of the GNU Affero General Public License
-version 3.
+This document is released under the terms
+of the
+[GNU Affero General Public License version 3](
+  COPYING).

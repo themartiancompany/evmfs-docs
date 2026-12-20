@@ -27,8 +27,17 @@
 SHELL ?= bash
 _VERSION ?= 0.0.25
 _PROJECT=evmfs
-_MAN_DOMAIN ?= $(_PROJECT).docs.humaninstrumentalityproject.org
+_DATA_TYPE ?= docs
+_GHPAGES_CUSTOM_DOMAIN ?= true
+_DOMAIN_ROOT ?= humaninstrumentalityproject.org
+_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
+_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
+_HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
+HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
@@ -61,18 +70,24 @@ build-doc:
 	mkdir \
 	  -p \
 	  "build"
-	# sed \
-	#   "s/insert.version.here/$(_VERSION)/g" \
-	#   "variables.rst" > \
-	#   "build/variables.rst"; \
-        # _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
-	# _GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
-	# if [[ "$(_GITHUB_NS)" != ""  ]]; then \
-	#   sed \
-	#     "s|insert.domain.here|$${_GH_DOMAIN}|g" \
-	#     -i \
-	#     "build/index.variables.rst"; \
-	# fi
+	sed \
+	  "s/insert.version.here/$(_VERSION)/g" \
+	  "variables.rst" > \
+	  "build/variables.rst"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
+	fi; \
+	sed \
+	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	sed \
+	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
 	cp \
 	  -r \
 	  "COPYING" \
@@ -82,6 +97,16 @@ build-doc:
 	  *".html" \
 	  *".tags" \
 	  "build"; \
+	for _file in *"tags.html"; do \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	done; \
 	make \
 	  build-md-pandoc; \
 	make \
@@ -199,7 +224,7 @@ build-gh-pages:
 	      "gh-pages" || \
 	git \
 	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-docs" \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "build" || \
@@ -210,7 +235,7 @@ build-gh-pages:
 	  remote \
 	    add \
 	      "origin" \
-	      "github:$(_GITHUB_NS)/$(_PROJECT)-docs" || \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" || \
 	true; \
 	git \
 	  -C \
@@ -227,6 +252,7 @@ build-gh-pages:
 	rm \
 	  -vf \
 	  "$${PWD}/"*.md \
+	  "$${PWD}/"*.tags.html \
 	  "$${PWD}/"*.rst; \
 	git \
 	  add \
