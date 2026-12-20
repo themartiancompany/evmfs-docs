@@ -42,6 +42,7 @@ PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
+BUILD_DIR=build
 
 DOCS_MD_FILES=\
   $(wildcard \
@@ -69,11 +70,11 @@ build-doc:
 
 	mkdir \
 	  -p \
-	  "build"
+	  "$(BUILD_DIR)"
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	_HTTP_URL="$(_HTTP_URL)"; \
 	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
@@ -83,11 +84,11 @@ build-doc:
 	sed \
 	  "s|insert.domain.here|$${_HTTP_URL}|g" \
 	  -i \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	sed \
 	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	  -i \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	cp \
 	  -r \
 	  "COPYING" \
@@ -96,17 +97,17 @@ build-doc:
 	  $(DOCS_RST_FILES) \
 	  *".html" \
 	  *".tags" \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in "favicon.html" \
 	             *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$(BUILD_DIR)/$${_file}"; \
 	  sed \
 	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$(BUILD_DIR)/$${_file}"; \
 	done; \
 	make \
 	  build-md-pandoc; \
@@ -116,7 +117,7 @@ build-doc:
 build-md-docutils:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -139,7 +140,7 @@ build-md-docutils:
 build-md-pandoc:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -177,7 +178,7 @@ build-md-pandoc:
 build-rst-docutils:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -192,7 +193,7 @@ build-rst-docutils:
 build-rst-pandoc:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -225,17 +226,17 @@ build-gh-pages:
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
-	    "build" || \
+	    "$(BUILD_DIR)" || \
 	true; \
 	git \
 	  init \
-	    "build" \
+	    "$(BUILD_DIR)" \
 	    --initial-branch \
 	      "gh-pages" || \
 	true; \
 	git \
 	  -C \
-	    "build" \
+	    "$(BUILD_DIR)" \
 	  remote \
 	    add \
 	      "origin" \
@@ -243,7 +244,7 @@ build-gh-pages:
 	true; \
 	git \
 	  -C \
-	    "build" \
+	    "$(BUILD_DIR)" \
 	  pull \
 	    "origin" \
 	      "gh-pages" || \
@@ -251,7 +252,7 @@ build-gh-pages:
 	make \
 	  build-doc; \
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	cp \
 	  "README.html" \
 	  "index.html"; \
@@ -284,13 +285,13 @@ install-man:
 
 	$(_INSTALL_DIR) \
 	  "$(MAN_DIR)/man1"
-	if [[ ! -e "build" ]]; then \
+	if [[ ! -e "$(BUILD_DIR)" ]]; then \
 	  make \
 	    build-man; \
 	fi
 	for _file in $(MAN_FILES); do \
           $(_INSTALL_FILE) \
-	    "$${PWD}/build/$${_file%.rst}" \
+	    "$${PWD}/$(BUILD_DIR)/$${_file%.rst}" \
 	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
 	done
 
@@ -301,7 +302,7 @@ publish-gh-pages:
 	make \
 	  "build-gh-pages"; \
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	git \
 	  push \
 	    "origin" \
